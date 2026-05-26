@@ -17,6 +17,15 @@ const moduleMap: Record<string, unknown> = {
   '06-emotions': emotionsData,
 }
 
+export function generateStaticParams() {
+  return Object.entries(moduleMap).flatMap(([slug, data]) =>
+    (data as unknown as Module).lessons.map((lesson) => ({
+      slug,
+      lessonId: lesson.id,
+    })),
+  )
+}
+
 interface PageProps {
   params: Promise<{ slug: string; lessonId: string }>
 }

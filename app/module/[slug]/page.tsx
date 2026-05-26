@@ -17,6 +17,10 @@ const moduleMap: Record<string, unknown> = {
   '06-emotions': emotionsData,
 }
 
+export function generateStaticParams() {
+  return Object.keys(moduleMap).map((slug) => ({ slug }))
+}
+
 interface PageProps {
   params: Promise<{ slug: string }>
 }
